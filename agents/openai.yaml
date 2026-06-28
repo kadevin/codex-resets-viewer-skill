@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Resets Viewer"
+  short_description: "Show Codex reset credit status safely"
+  default_prompt: "Use $codex-resets-viewer to show my Codex reset credits as a Markdown chart."
