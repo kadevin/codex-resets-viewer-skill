@@ -36,7 +36,7 @@ python3 ~/.codex/skills/codex-resets-viewer/scripts/codex_resets_viewer.py
 ```markdown
 | Status | Issue date | Expiration date | Redemption status |
 | --- | --- | --- | --- |
-| available | 2026-06-13 16:57:56 CST | 2026-07-13 16:57:56 CST | Not redeemed |
+| available | 2026-06-13 16:57:56 UTC+08:00 | 2026-07-13 16:57:56 UTC+08:00 | Not redeemed |
 ```
 
 ## 认证
@@ -57,6 +57,7 @@ python3 ~/.codex/skills/codex-resets-viewer/scripts/codex_resets_viewer.py
 - 只输出 Markdown 表格。
 - 不打印请求头、token 或 `auth.json` 内容。
 - 不保存接口结果。
+- 日期会转成本机时区，并显示为明确的 `UTC±HH:MM` 偏移格式。
 - 表格单元格会转义 Markdown 管道符并移除换行，避免破坏 Markdown 表格结构。
 
 ## 调试
@@ -111,7 +112,7 @@ Example output:
 ```markdown
 | Status | Issue date | Expiration date | Redemption status |
 | --- | --- | --- | --- |
-| available | 2026-06-13 16:57:56 CST | 2026-07-13 16:57:56 CST | Not redeemed |
+| available | 2026-06-13 16:57:56 UTC+08:00 | 2026-07-13 16:57:56 UTC+08:00 | Not redeemed |
 ```
 
 ## Authentication
@@ -132,6 +133,7 @@ This repository does not contain, store, or require committing any personal acco
 - Emits a Markdown table only.
 - Does not print request headers, tokens, or `auth.json` contents.
 - Does not persist endpoint results.
+- Converts dates to the local machine timezone and prints an explicit `UTC±HH:MM` offset.
 - Escapes Markdown pipe characters and strips line breaks from table cells.
 
 ## Debugging

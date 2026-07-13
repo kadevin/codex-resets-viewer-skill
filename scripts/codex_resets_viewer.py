@@ -157,6 +157,20 @@ def pick_value(flat: dict[str, Any], aliases: tuple[str, ...]) -> Any:
     return None
 
 
+def format_local_datetime(value: datetime) -> str:
+    local = value.astimezone()
+    offset = local.utcoffset()
+    if offset is None:
+        suffix = "UTC"
+    else:
+        total_minutes = int(offset.total_seconds() // 60)
+        sign = "+" if total_minutes >= 0 else "-"
+        total_minutes = abs(total_minutes)
+        hours, minutes = divmod(total_minutes, 60)
+        suffix = f"UTC{sign}{hours:02d}:{minutes:02d}"
+    return f"{local:%Y-%m-%d %H:%M:%S} {suffix}"
+
+
 def format_date(value: Any) -> str:
     if value in (None, ""):
         return "Unknown"
@@ -165,7 +179,7 @@ def format_date(value: Any) -> str:
         if timestamp > 10_000_000_000:
             timestamp = timestamp / 1000
         try:
-            return datetime.fromtimestamp(timestamp, tz=timezone.utc).astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+            return format_local_datetime(datetime.fromtimestamp(timestamp, tz=timezone.utc))
         except (OSError, OverflowError, ValueError):
             return safe_cell(value)
 
@@ -175,7 +189,7 @@ def format_date(value: Any) -> str:
         parsed = datetime.fromisoformat(iso)
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
-        return parsed.astimezone().strftime("%Y-%m-%d %H:%M:%S %Z")
+        return format_local_datetime(parsed)
     except ValueError:
         return safe_cell(text)
 
